@@ -1630,7 +1630,6 @@ final class PreferencesWindow: NSWindow, NSWindowDelegate, NSTableViewDelegate, 
                 await app.startRefreshIfItIsDue()
             }
         }
-        app.setUpdateCheckParameters()
         app.closedPreferencesWindow()
     }
 

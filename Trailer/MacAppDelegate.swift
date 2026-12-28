@@ -1,7 +1,6 @@
 import Cocoa
 import CoreSpotlight
 import PopTimer
-import Sparkle
 
 // For `kAXTrustedCheckOptionPrompt`, which ApplicationServices still imports as a mutable global.
 @preconcurrency import ApplicationServices
@@ -117,7 +116,6 @@ final class MacAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, N
         dn.addObserver(self, selector: #selector(themeCheck), name: Notification.Name("AppleInterfaceThemeChangedNotification"), object: nil)
 
         addHotKeySupport()
-        setUpdateCheckParameters()
 
         let wn = NSWorkspace.shared.notificationCenter
         wn.addObserver(self, selector: #selector(systemWillSleep), name: NSWorkspace.willSleepNotification, object: nil)
@@ -153,17 +151,8 @@ final class MacAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, N
 
     @MainActor
     func performUpdateCheck() {
-        updater.updater.checkForUpdates()
+        NSWorkspace.shared.open(URL(string: "https://github.com/ptsochantaris/trailer/releases")!)
     }
-
-    @MainActor
-    func setUpdateCheckParameters() {
-        updater.updater.updateCheckInterval = TimeInterval(Settings.checkForUpdatesInterval)
-    }
-
-    @MainActor
-    private lazy var updater = SPUStandardUpdaterController(startingUpdater: Settings.checkForUpdatesAutomatically, updaterDelegate: self, userDriverDelegate: nil)
-
     @MainActor
     func selected(_ item: ListableItem, alternativeSelect: Bool, window: NSWindow?) {
         guard let w = window as? MenuWindow, let menuBarSet = menuBarSet(for: w) else { return }
@@ -1092,25 +1081,5 @@ final class MacAppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate, N
             }
         }
         return nil
-    }
-}
-
-extension MacAppDelegate: SPUUpdaterDelegate {
-    func updaterDidNotFindUpdate(_: SPUUpdater) {
-        Task {
-            await Logging.shared.log("No app updates available")
-        }
-    }
-
-    func updaterDidNotFindUpdate(_: SPUUpdater, error: Error) {
-        Task {
-            await Logging.shared.log("Could not look for update: \(error.localizedDescription)")
-        }
-    }
-
-    func updater(_: SPUUpdater, didFindValidUpdate _: SUAppcastItem) {
-        Task {
-            await Logging.shared.log("Found update")
-        }
     }
 }

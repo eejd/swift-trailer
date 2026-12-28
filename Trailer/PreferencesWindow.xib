@@ -2667,7 +2667,7 @@ in System Preferences -&gt; Security -&gt; Privacy.  Restart Trailer for the per
                                                             </subviews>
                                                         </view>
                                                     </box>
-                                                    <box fixedFrame="YES" borderType="line" title="Updates" translatesAutoresizingMaskIntoConstraints="NO" id="XQf-tU-A4s">
+                                                    <box fixedFrame="YES" borderType="line" title="Updates" translatesAutoresizingMaskIntoConstraints="NO" id="XQf-tU-A4s" hidden="YES">
                                                         <rect key="frame" x="412" y="287" width="295" height="96"/>
                                                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                                                         <view key="contentView" id="AHg-rp-Lzn">
