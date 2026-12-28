@@ -11,7 +11,7 @@ final actor ImageCache {
     nonisolated let cacheDirectory: String = {
         let fileManager = FileManager.default
         let appSupportURL = fileManager.urls(for: .cachesDirectory, in: .userDomainMask).first!
-        return appSupportURL.appendingPathComponent("build.bru.Trailer").path
+        return appSupportURL.appendingPathComponent("com.eejd.Trailer").path
     }()
 
     private init() {
