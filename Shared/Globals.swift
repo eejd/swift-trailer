@@ -44,7 +44,7 @@ nonisolated extension NSAttributedString.Key {
 import KeyVine
 import TrailerJson
 
-nonisolated(unsafe) var keyVine = KeyVine(appIdentifier: "com.housetrip.Trailer", teamId: "X727JSJUGJ")
+nonisolated(unsafe) var keyVine = KeyVine(appIdentifier: "com.eejd.Trailer", teamId: "X727JSJUGJ")
 
 @MainActor var preferencesDirty = false
 @MainActor var lastRepoCheck = Date.distantPast

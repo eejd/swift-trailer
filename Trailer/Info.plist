@@ -18,7 +18,7 @@
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>
 			<key>LSHandlerRank</key>
-			<string>Owner</string>
+			<string>Alternate</string>
 			<key>LSItemContentTypes</key>
 			<array>
 				<string>com.housetrip.mobile.trailer.ios.settings</string>
@@ -34,7 +34,9 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>${PRODUCT_NAME}</string>
+	<string>Trailer (eejd)</string>
+	<key>CFBundleDisplayName</key>
+	<string>Trailer (eejd)</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -64,11 +66,5 @@
 	<string>Trailer.Application</string>
 	<key>NSUserNotificationAlertStyle</key>
 	<string>banner</string>
-	<key>SUFeedURL</key>
-	<string>https://ptsochantaris.github.io/trailer/appcast.xml</string>
-	<key>SUPublicDSAKeyFile</key>
-	<string>dsa_pub.pem</string>
-	<key>SUPublicEDKey</key>
-	<string>3J3ylE4CkXo8OIpjoaCcs1yn7c+H6gkQP++8ellRlHo=</string>
 </dict>
 </plist>

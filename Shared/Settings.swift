@@ -192,7 +192,7 @@ enum Settings {
         }
     }
 
-    private static let sharedDefaults = UserDefaults(suiteName: "group.Trailer")!
+    private static let sharedDefaults = UserDefaults(suiteName: "group.eejd.Trailer")!
 
     private static var allFields: [String] {
         [
